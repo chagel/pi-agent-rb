@@ -7,6 +7,48 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.5] - 2026-11-28
+
+Tracks pi 1.7.0 (rolls up `1.6.1` and `1.7.0`). No gem API change:
+`src/modes/rpc/rpc-types.ts`, `rpc-client.ts`, and `docs/rpc.md` are
+unchanged between pi 1.6.0 and 1.7.0, so the JSONL RPC
+command/response/event shapes this gem drives are the same. The only
+RPC-mode source changes landed in 1.6.1 and are internal: `jsonl.ts` no
+longer rescans an incomplete line on every chunk (large lines, e.g. messages
+with images, are no longer quadratic), and `rpc-mode.ts` handles SIGHUP on
+Windows too and kills tracked detached `bash` children on exit. Both are
+compatible with `Transport::Subprocess`. `src/modes/rpc/*` is untouched in
+1.7.0. Verified against a real `pi --mode rpc` 1.7.0 (live specs green).
+
+### Changed
+- Bumped pinned upstream `pi-coding-agent` version to `1.7.0` (from `1.6.0`).
+  - `1.6.1` — codemode decision models (GitHub Copilot `gpt-6-luna-decisions`,
+    Radius) and `responseId` in `models.classify()` results; per-notice
+    settings (`notices.cacheMisses` / `cacheWarming` / `compactionCosts` /
+    `reasoningDrops`) replace `showCacheMissNotices` (auto-migrated);
+    `blockedKind` for extension dialogs; bash tool `full_output_error` /
+    `fullOutputError` when truncated output can't be saved (an extra optional
+    field on the `bash` RPC response, passed through untouched); default
+    Mistral model is now `mistral-medium-latest`; `after_provider_response`
+    fires for HTTP errors and retries on more providers; many provider retry /
+    HTTP 400 fixes. Breaking for extension authors / settings only
+    (`SettingsManager.getShowCacheMissNotices()` / `setShowCacheMissNotices()`
+    removed in favor of `getNotices()` / `setNotice()`); not for RPC clients.
+    Release notes: https://github.com/earendil-works/pi/releases/tag/v1.6.1
+  - `1.7.0` — terminal session resume via the Program Resume Protocol
+    (OSC 7577, interactive mode only); `--agent-dir <dir>` CLI flag (the
+    command-line form of `PI_CODING_AGENT_DIR`; callers can already pass it
+    through `args:`); Radius image generation and `{ aspectRatio, size }` for
+    codemode `models.generateImages()`; GitHub Copilot prompt-cache
+    preservation across thinking-level / tool changes; new Cloudflare,
+    ant-ling, and Qwen default models. RPC mode now reports an invalid
+    `models.json` as a startup diagnostic instead of only failing later with
+    `Model "..." not found` / `No API key found` (surfaced via `on_stderr`).
+    Breaking: install telemetry removed (`/api/report-install`,
+    `enableInstallTelemetry` setting, `PI_TELEMETRY`); none are used by this
+    gem.
+    Release notes: https://github.com/earendil-works/pi/releases/tag/v1.7.0
+
 ## [1.2.4] - 2026-11-21
 
 Tracks pi 1.6.0 (rolls up `1.5.1`, `1.5.2`, and `1.6.0`). No gem API change:
