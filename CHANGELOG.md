@@ -7,6 +7,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.6] - 2026-12-03
+
+Tracks pi 1.8.0. No gem API change: `src/modes/rpc/rpc-types.ts`,
+`rpc-client.ts`, `rpc-mode.ts`, `jsonl.ts`, and `docs/rpc.md` are
+byte-identical between pi 1.7.0 and 1.8.0, so the JSONL RPC
+command/response/event shapes this gem drives are the same. Verified against
+a real `pi --mode rpc` 1.8.0 (live specs green).
+
+### Changed
+- Bumped pinned upstream `pi-coding-agent` version to `1.8.0` (from `1.7.0`).
+  - `1.8.0` — MCP `2026-07-28` (stateless revision; pi still tries
+    `initialize` first, `"protocol": "2026-07-28"` in `mcp.json` forces it);
+    published `mcp.json` JSON schema; `pi.appendUsage()` for extensions;
+    OpenRouter `POST /images` models for codemode image generation; new
+    OpenCode Go/Zen and Baseten decision models for `models.classify()`;
+    `/model` lists unloaded llama.cpp models; `opencode` default model is now
+    `kimi-k3.1-pro`. Two `prompt()` calls reaching an idle session in the same
+    tick no longer fail with `Agent is already processing a prompt`; the second
+    queues by its `streamingBehavior` (benefits RPC clients, no wire change).
+    Breaking for extension / SDK authors and config only: `getShellConfig()`
+    `commandTransport: "env"` for Git Bash on Windows; `SessionManager.open()`
+    without `sessionDir` now creates `/new` / `/fork` / `/clone` sessions in
+    the cwd's default session directory; `models.json` `"api":
+    "openrouter-images"` for chat-completions image models must become
+    `openrouter-chat-images`; on Windows an MCP `command` with embedded
+    arguments must move them to `args`. None are used by this gem.
+    Release notes: https://github.com/earendil-works/pi/releases/tag/v1.8.0
+
 ## [1.2.5] - 2026-11-29
 
 Tracks pi 1.7.0 (rolls up `1.6.1` and `1.7.0`). No gem API change:
