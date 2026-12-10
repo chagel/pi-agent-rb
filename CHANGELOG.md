@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.7] - 2026-12-10
+
+Tracks pi 1.9.0. No gem API change: `src/modes/rpc/rpc-types.ts`,
+`rpc-client.ts`, `rpc-mode.ts`, `jsonl.ts`, and `docs/rpc.md` are
+byte-identical between pi 1.8.0 and 1.9.0, so the JSONL RPC
+command/response/event shapes this gem drives are the same. Verified against
+a real `pi --mode rpc` 1.9.0 (live specs green).
+
+### Changed
+- Bumped pinned upstream `pi-coding-agent` version to `1.9.0` (from `1.8.0`).
+  - `1.9.0` — Google AI Ultra plan sign-in (`/login google-ai-ultra`);
+    codemode `api()` lookup for namespaces/tools, a shorter fixed `codemode`
+    description, and a new `codemode` system-prompt section listing callable
+    tools and MCP servers (`codemode.inlineBudget` now defaults to 0);
+    case/punctuation-insensitive codemode tool names; `pi.getAllTools()`
+    reports `outputSchema`; model `label` / `rank` in `/model`,
+    `--list-models`, and fuzzy `--model` matching; llama.cpp model labelling
+    and ordering. No breaking changes listed; none of these touch the RPC
+    wire protocol used by this gem.
+    Release notes: https://github.com/earendil-works/pi/releases/tag/v1.9.0
+
 ## [1.2.6] - 2026-12-06
 
 Tracks pi 1.8.0. No gem API change: `src/modes/rpc/rpc-types.ts`,
