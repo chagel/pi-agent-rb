@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.8] - 2026-12-12
+
+Tracks pi 1.10.0. No gem API change: `src/modes/rpc/` (`rpc-types.ts`,
+`rpc-client.ts`, `rpc-mode.ts`, `jsonl.ts`) and `docs/rpc.md` are
+byte-identical between pi 1.9.1 and 1.10.0, so the JSONL RPC
+command/response/event shapes this gem drives are the same. Verified against a
+real `pi --mode rpc` 1.10.0 (live specs green).
+
+### Changed
+- Bumped pinned upstream `pi-coding-agent` version to `1.10.0` (from `1.9.1`).
+  - `1.10.0` — GPT-6.3 Astra (`gpt-6.3-astra`) on `openai` / `openai-codex`
+    (no thinking level `off`); llama.cpp thinking levels taken from the chat
+    template; faster rendering of long transcripts and non-ASCII text;
+    `pi.registerPendingNamespace()` / `pi.getPendingNamespaces()` for tool
+    namespaces that register late, and codemode scripts no longer wait for
+    every MCP server before starting. Breaking (extension API only): the
+    `codemode` tool's `reachesTools` now returns no tools; extensions that
+    register tools late from `tool_call` must declare a pending namespace.
+    Fixes: system prompt `model` section after a model switch for extensions,
+    duplicate `AGENTS.md` via symlink/casing, Qwen Token Plan thinking toggle,
+    spurious cache-miss notice. None of these touch the RPC wire protocol used
+    by this gem.
+    Release notes: https://github.com/earendil-works/pi/releases/tag/v1.10.0
+
 ## [1.2.7] - 2026-12-11
 
 Tracks pi 1.9.1 (rolls up `1.9.0` and `1.9.1`). No gem API change:
