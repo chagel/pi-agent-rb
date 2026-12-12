@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.7] - 2026-12-11
+
+Tracks pi 1.9.1 (rolls up `1.9.0` and `1.9.1`). No gem API change:
+`src/modes/rpc/rpc-types.ts`, `rpc-client.ts`, `rpc-mode.ts`, `jsonl.ts`, and
+`docs/rpc.md` are byte-identical between pi 1.8.0 and 1.9.1, so the JSONL RPC
+command/response/event shapes this gem drives are the same.
+
+### Changed
+- Bumped pinned upstream `pi-coding-agent` version to `1.9.1` (from `1.8.0`).
+  - `1.9.0` — Google AI Ultra plan sign-in (`/login google-ai-ultra`);
+    codemode `api()` lookup for namespaces/tools, a shorter fixed `codemode`
+    description, and a new `codemode` system-prompt section listing callable
+    tools and MCP servers (`codemode.inlineBudget` now defaults to 0);
+    case/punctuation-insensitive codemode tool names; `pi.getAllTools()`
+    reports `outputSchema`; model `label` / `rank` in `/model`,
+    `--list-models`, and fuzzy `--model` matching; llama.cpp model labelling
+    and ordering. No breaking changes listed.
+    Release notes: https://github.com/earendil-works/pi/releases/tag/v1.9.0
+  - `1.9.1` — Radius memberships; the system prompt gains a `model` section
+    naming the current model (follows model switches); Radius defaults to
+    `deepseek-v4.1-flash` (`balanced` virtual model retired). Fixes: exported
+    session header usage/cost now matches `/session`; faster resize/redraw of
+    long transcripts with non-ASCII text; `pi update` keeps a Bun shebang; pi
+    no longer hangs on exit / `/reload` / MCP disable when a stdio MCP
+    launcher leaves a process holding its output (gives up after ~2.5s);
+    wrapped MCP servers no longer leak on Windows. None of these touch the RPC
+    wire protocol used by this gem.
+    Release notes: https://github.com/earendil-works/pi/releases/tag/v1.9.1
+
 ## [1.2.6] - 2026-12-06
 
 Tracks pi 1.8.0. No gem API change: `src/modes/rpc/rpc-types.ts`,
