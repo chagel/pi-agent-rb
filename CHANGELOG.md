@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.2.8] - 2026-12-12
+## [1.2.8] - 2026-12-14
 
 Tracks pi 1.10.0. No gem API change: `src/modes/rpc/` (`rpc-types.ts`,
 `rpc-client.ts`, `rpc-mode.ts`, `jsonl.ts`) and `docs/rpc.md` are
