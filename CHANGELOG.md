@@ -7,6 +7,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.9] - 2026-12-22
+
+Tracks pi 1.11.0. No gem API change: `src/modes/rpc/` (`rpc-types.ts`,
+`rpc-client.ts`, `rpc-mode.ts`, `jsonl.ts`) and `docs/rpc.md` are
+byte-identical between pi 1.10.0 and 1.11.0, so the JSONL RPC
+command/response/event shapes this gem drives are the same. Verified against a
+real `pi --mode rpc` 1.11.0 (live specs green).
+
+### Changed
+- Bumped pinned upstream `pi-coding-agent` version to `1.11.0` (from `1.10.0`).
+  - `1.11.0` — decision and image models in `models.json` (`"type":
+    "classifier"` / `"type": "image"`, `classifierModelOverrides` /
+    `imageModelOverrides`); Claude Opus 5.6 / Sonnet 5.6 on `anthropic`;
+    Gemini Helium as the Google AI Ultra default; Radius recommends the default
+    model and shows `(sub)` / `(payg)` billing; `@` file completion inserts
+    plain paths and file tools keep a leading `@` and Unicode spaces in paths;
+    `ModelRuntime.dispose()` and `ToolDefinition.directCallError()` (SDK /
+    extension API); faster long transcripts and long prompts; clickable
+    Markdown file links (`markdown.showLinkUrls`). Fixes include an OAuth login
+    being lost when pi exits during a token refresh after an RPC
+    `new_session` (behavioral only, no wire change). None of these change the
+    RPC wire protocol used by this gem.
+    Release notes: https://github.com/earendil-works/pi/releases/tag/v1.11.0
+
 ## [1.2.8] - 2026-12-14
 
 Tracks pi 1.10.0. No gem API change: `src/modes/rpc/` (`rpc-types.ts`,
