@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.9] - 2026-12-26
+
+Tracks pi 1.12.0 (skipping 1.11.0, whose pin PR #48 was not merged). No gem
+API change: `src/modes/rpc/` (`rpc-types.ts`, `rpc-client.ts`, `rpc-mode.ts`,
+`jsonl.ts`) and `docs/rpc.md` are byte-identical between pi 1.10.0 and 1.12.0,
+so the JSONL RPC command/response/event shapes this gem drives are the same.
+Verified against a real `pi --mode rpc` 1.12.0 (live specs green).
+
+### Changed
+- Bumped pinned upstream `pi-coding-agent` version to `1.12.0` (from `1.10.0`).
+  - `1.11.0` — decision and image models in `models.json` (`"type":
+    "classifier"` / `"type": "image"`, `classifierModelOverrides` /
+    `imageModelOverrides`); Claude Opus 5.6 / Sonnet 5.6 on `anthropic`;
+    Gemini Helium as the Google AI Ultra default; Radius recommends the default
+    model and shows `(sub)` / `(payg)` billing; `@` file completion inserts
+    plain paths and file tools keep a leading `@` and Unicode spaces in paths;
+    `ModelRuntime.dispose()` and `ToolDefinition.directCallError()` (SDK /
+    extension API); faster long transcripts and long prompts; clickable
+    Markdown file links (`markdown.showLinkUrls`). Fixes include an OAuth login
+    being lost when pi exits during a token refresh after an RPC
+    `new_session` (behavioral only, no wire change).
+    Release notes: https://github.com/earendil-works/pi/releases/tag/v1.11.0
+  - `1.12.0` — `semver` bumped to 7.8.6 (ReDoS fix, GHSA-rfgr-cjwv-66j6);
+    `bash` tool timeout message now measures shell run time from when
+    `spawn()` returned (#11613); Radius MCP install description and Google AI
+    Ultra "Please sign in again" wording.
+    Release notes: https://github.com/earendil-works/pi/releases/tag/v1.12.0
+  - None of these change the RPC wire protocol used by this gem.
+
 ## [1.2.8] - 2026-12-14
 
 Tracks pi 1.10.0. No gem API change: `src/modes/rpc/` (`rpc-types.ts`,
